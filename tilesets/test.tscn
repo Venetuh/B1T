@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://b45igjyofl1nm"]
+
+[ext_resource type="Texture2D" uid="uid://dmcsapqi43qm0" path="res://icon.svg" id="1_3y6q0"]
+[ext_resource type="Script" path="res://tilesets/Top.cs" id="1_xrrm6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_shl8t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2q57l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdj4c"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="top" type="RigidBody2D" parent="."]
+position = Vector2(13, 0)
+collision_layer = 4
+collision_mask = 4
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_xrrm6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top"]
+shape = SubResource("CircleShape2D_shl8t")
+
+[node name="Sprite2D" type="Sprite2D" parent="top"]
+scale = Vector2(0.112525, 0.112525)
+texture = ExtResource("1_3y6q0")
+
+[node name="bot" type="RigidBody2D" parent="."]
+position = Vector2(0, 62)
+collision_layer = 3
+collision_mask = 7
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bot"]
+shape = SubResource("RectangleShape2D_2q57l")
+
+[node name="Sprite2D" type="Sprite2D" parent="bot"]
+scale = Vector2(0.160819, 0.160819)
+texture = ExtResource("1_3y6q0")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 141)
+scale = Vector2(5.26609, 5.26609)
+collision_layer = 7
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_mdj4c")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground"]
+scale = Vector2(0.160814, 0.160814)
+texture = ExtResource("1_3y6q0")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 77)
+zoom = Vector2(3, 3)
